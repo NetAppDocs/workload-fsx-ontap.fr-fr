@@ -1,17 +1,17 @@
 ---
 sidebar: sidebar 
 permalink: manage-volume-settings.html 
-keywords: volume tags, edit volume tags, edit tags, enable immutable files, disable immutable files, lock files, unlock files, storage efficiency change, update storage efficiency 
-summary: 'Modifiez les workloads de volume, modifiez les étiquettes de volume, mettez à jour l"efficacité du stockage et gérez les paramètres des fichiers immuables pour les volumes FSx for ONTAP dans NetApp Workload Factory.' 
+keywords: volume tags, edit volume tags, edit tags, manage mount points, mount points, junction paths, enable immutable files, disable immutable files, lock files, unlock files, storage efficiency change, update storage efficiency 
+summary: 'Modifiez les charges de travail des volumes, gérez les points de montage, modifiez les balises de volume, mettez à jour l"efficacité du stockage et gérez les paramètres des fichiers immuables pour les volumes FSx for ONTAP dans NetApp Workload Factory.' 
 ---
-= Gérez les paramètres de volume dans NetApp Workload Factory
+= Gérez les paramètres de volume FSx for ONTAP dans NetApp Workload Factory
 :allow-uri-read: 
 :icons: font
 :imagesdir: ./media/
 
 
 [role="lead"]
-Personnalisez les paramètres de volume FSx for ONTAP dans NetApp Workload Factory afin de les adapter aux besoins de votre organisation. Vous pouvez définir des workloads de volume et des balises pour catégoriser les ressources, mettre à jour les paramètres d'efficacité du stockage afin d'optimiser l'espace et les économies, et gérer les paramètres des fichiers immuables pour contrôler la conservation des données et les protéger contre les modifications non autorisées.
+Personnalisez les paramètres de volume FSx for ONTAP dans NetApp Workload Factory afin de les adapter aux besoins de votre organisation. Vous pouvez définir des charges de travail de volume et des étiquettes pour catégoriser les ressources, mettre à jour les paramètres d'efficacité du stockage pour optimiser l'espace et les économies, gérer les points de montage (chemins de jonction) pour contrôler l'emplacement de montage des volumes, et gérer les paramètres des fichiers immuables pour contrôler la conservation des données et les protéger contre les modifications non autorisées.
 
 
 
@@ -32,6 +32,22 @@ Mettez à jour les charges de travail d'un volume pour qu'elles correspondent à
 
 
 
+[[manage-mount-points-junction-paths]]
+== Gérer les points de montage (chemins de jonction)
+
+Gérez l’emplacement de montage des volumes dans le namespace d’une machine virtuelle de stockage. Workload Factory vérifie les dépendances avant de démonter un volume. Vous ne pouvez pas démonter un volume qui a d’autres volumes montés en dessous, et un avertissement s’affiche si le volume comporte des partages SMB.
+
+.Étapes
+. Connectez-vous à l'aide de l'un des link:https://docs.netapp.com/us-en/workload-setup-admin/console-experiences.html["expériences de la console"^].
+. Sélectionnez le menu image:workloads-menu-icon.png["L'icône du menu hamburger permet d'accéder aux charges de travail telles que le stockage, l'analyse de données d'entreprise (EDA), l'intelligence artificielle (IA), les bases de données, VMware et l'administration."] puis sélectionnez *Stockage*.
+. Dans le menu Stockage, sélectionnez *Volumes explorer*.
+. Sélectionnez le menu Actions du volume pour gérer ses points de montage.
+. Sélectionnez *Actions avancées*, puis *Gérer les points de montage*.
+. Sur la page Gérer les points de montage, montez, démontez ou modifiez le point de montage (chemin de jonction) du volume.
+
+
+
+
 [[manage-volume-tags]]
 == Gérer les balises de volume
 
@@ -42,7 +58,7 @@ Les balises peuvent vous aider à catégoriser vos ressources.  Vous pouvez ajou
 . Sélectionnez le menu image:workloads-menu-icon.png["L'icône du menu hamburger permet d'accéder aux charges de travail telles que le stockage, l'analyse de données d'entreprise (EDA), l'intelligence artificielle (IA), les bases de données, VMware et l'administration."] puis sélectionnez *Stockage*.
 . Dans le menu Stockage, sélectionnez *Volumes explorer*.
 . Sélectionnez le menu Actions du volume pour modifier les balises.
-. Sélectionnez *actions de base* puis *Modifier les balises de volume*.
+. Sélectionnez *Actions de base*, puis *Modifier les balises du volume*.
 . Sur la page Modifier les balises de volume, ajoutez, modifiez ou supprimez des balises.
 +
 Le nombre maximum de balises que vous pouvez appliquer à un volume est de 50.
@@ -57,7 +73,7 @@ Le nombre maximum de balises que vous pouvez appliquer à un volume est de 50.
 
 Mettez à jour le paramètre d'efficacité du stockage après la création du volume.
 
-La fonctionnalité d'efficacité du stockage inclut des fonctionnalités de déduplication, de compression et de compaction des données pour un gain d'espace optimal sur un système FlexVol volume. La déduplication permet d'éliminer les blocs de données dupliqués. La compression des données compresse les blocs de données afin de réduire la quantité d'espace de stockage physique nécessaire. Efficacité du stockage accrue grâce à la compaction des données qui stocke plus de données dans moins d'espace.
+La fonctionnalité d'efficacité du stockage comprend la déduplication, la compression des données et le compactage des données afin d'obtenir des économies d'espace optimales sur un volume FlexVol. La déduplication élimine les blocs de données dupliqués. La compression des données compresse les blocs de données afin de réduire la quantité de stockage physique requise. Le compactage des données permet de stocker davantage de données dans moins d'espace afin d'améliorer l'efficacité du stockage.
 
 Si vous avez choisi de ne pas activer l'efficacité du stockage lors de la création d'un volume, vous pouvez activer à tout moment le paramètre d'économies potentielles en termes d'espace et de coûts.
 
@@ -78,7 +94,7 @@ Que vous activiez ou désactiviez l'efficacité du stockage, les volumes utilise
 [[manage-immutable-files-for-a-volume-in-netapp-workload-factory]]
 == Gérer les fichiers immuables pour un volume dans NetApp Workload Factory
 
-Vous pouvez mettre à jour certains paramètres de fichiers immuables pour un volume lorsque cette fonctionnalité est activée, tels que la règle et les périodes de conservation, la période de validation automatique et le mode d'ajout de volume.
+Lorsque la fonctionnalité de fichiers immuables est activée pour un volume, vous pouvez mettre à jour des paramètres tels que la stratégie et les périodes de conservation, la période de validation automatique et le mode d’ajout du volume.
 
 Vous pouvez activer les fichiers immuables uniquement pendant link:create-volume.html["création du volume"].
 
@@ -88,12 +104,12 @@ Vous pouvez activer les fichiers immuables uniquement pendant link:create-volume
 . Dans le menu Stockage, sélectionnez *Volumes explorer*.
 . Sélectionnez le menu Actions du volume à mettre à jour.
 . Sélectionnez *actions de protection des données*, puis *gérer les fichiers immuables*.
-. Sur la page gérer les fichiers immuables, vous pouvez mettre à jour les éléments suivants :
+. Sur la page Gérer les fichiers immuables, mettez à jour les éléments suivants :
 +
-** *Période de conservation* : sélectionnez *non spécifié* ou *spécifiez la période*.
+** *Durée de conservation*: Sélectionnez *Non spécifié* ou *Spécifier la période*.
 +
 *** *Non spécifié* : la période minimale par défaut est de 0 ans et la période maximale par défaut est de 30 ans.
-*** *Specify Period* : option permettant de définir la stratégie de rétention, les périodes minimale et maximale, la fonction autocommit et la fonction de mode d'ajout de volume. Fournissez les informations suivantes :
+*** *Précisez la période* : Définissez la politique de conservation des données, les périodes minimale et maximale, la fonction d’autocommit et la fonction de mode d’ajout du volume. Fournissez les détails suivants :
 +
 **** *Politique de conservation* : cette période doit être supérieure ou égale à la période de conservation minimale et inférieure ou égale à la période de conservation maximale.
 **** *Périodes minimum et maximum* : définissez les périodes minimum et maximum pour valider les fichiers de ce volume dans un état WORM immuable.
@@ -101,9 +117,9 @@ Vous pouvez activer les fichiers immuables uniquement pendant link:create-volume
 
 
 
-** *Autocommit* : permet d'activer ou de désactiver la fonction pour valider automatiquement les fichiers en mode WORM qui n'ont pas été modifiés pendant la période d'autovalidation.
-** *Suppression privilégiée* : Activer ou désactiver la fonctionnalité.  L'activation de la fonctionnalité permet à un administrateur SnapLock de supprimer un volume WORM non expiré.  Cette fonctionnalité est uniquement prise en charge en mode de rétention Entreprise.
-** *Mode d'ajout de volume* : activez ou désactivez cette fonction. L'activation du mode d'ajout de volume vous permet d'ajouter du contenu aux fichiers WORM.
+** *Autocommit* : activez ou désactivez la fonctionnalité pour valider automatiquement les fichiers dans WORM lorsqu’ils n’ont pas été modifiés pendant la période Autocommit.
+** *Suppression privilégiée* : activez ou désactivez la fonctionnalité. L’activation de la fonctionnalité permet à un administrateur SnapLock de supprimer un volume WORM non expiré. Cette fonctionnalité est prise en charge uniquement en mode de rétention Enterprise.
+** *Mode d'ajout de volume* : Activez ou désactivez cette fonction. L'activation du mode d'ajout de volume vous permet d'ajouter du contenu aux fichiers WORM.
 
 
 . Sélectionnez *appliquer*.

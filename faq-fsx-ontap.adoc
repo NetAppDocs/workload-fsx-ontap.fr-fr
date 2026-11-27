@@ -61,7 +61,7 @@ L'ajout de paires HA s'applique uniquement aux systèmes de fichiers Single-AZ d
 link:add-ha-pairs.html["Ajouter des paires HA"].
 
 .Quelle est la différence entre les identifiants ONTAP principaux et restreints ?
-Par défaut, un système de fichiers utilise les identifiants ONTAP principaux, vos principaux identifiants pour gérer le système de fichiers. Les identifiants restreints sont utilisés uniquement pour les opérations d'IA telles que Ask Me, Rule builder et Custom dashboards. Si vous n'avez pas fourni d'identifiants restreints, Workload Factory crée des identifiants ONTAP en lecture seule pour ces opérations. La gestion des identifiants nécessite un lien.
+Par défaut, un système de fichiers utilise les identifiants ONTAP principaux, vos identifiants principaux pour gérer le système de fichiers. Les identifiants restreints sont utilisés uniquement pour les opérations d'IA telles que Ask Me, les règles personnalisées et les tableaux de bord personnalisés. Si vous n'avez pas fourni d'identifiants restreints, Workload Factory crée des identifiants ONTAP en lecture seule pour ces opérations. La gestion des identifiants nécessite un lien.
 
 link:manage-file-system-settings.html["Gérer les identifiants ONTAP"]
 
