@@ -80,7 +80,7 @@ La fiabilité garantit que les charges de travail exécutent leurs fonctions pr�
 
 * *Sauvegardes de volumes*
 +
-La sauvegarde de vos volumes contribue à la conservation des données et au respect des exigences de conformité. Utilisez les sauvegardes de volumes pour configurer des sauvegardes et une conservation automatisées de vos données.
+Sauvegardez vos volumes avec FSx for ONTAP backup afin de mettre en œuvre une stratégie de sauvegarde et de conservation centralisée et automatisée. Cela répond aux besoins de conservation des données et de conformité.
 
 * *Politique d'instantané*
 +
@@ -88,7 +88,7 @@ Planifiez des instantanés locaux pour une sauvegarde efficace et une restaurati
 
 * *Instantanés cohérents au niveau des applications*
 +
-Pour les environnements de base de données, utilisez des snapshots cohérents au niveau des applications avec NetApp SnapCenter pour prendre des snapshots précis et fiables de vos données de volume à un moment précis. Cela contribue à assurer le bon fonctionnement de vos applications et la protection de vos données. SnapCenter facilite les sauvegardes et vous aide à restaurer les données rapidement et correctement, réduisant ainsi les interruptions et protégeant vos charges de travail les plus importantes.
+Pour les environnements de base de données, utilisez des snapshots cohérents au niveau des applications avec NetApp SnapCenter afin de prendre des snapshots précis et fiables des données de votre volume à un moment précis. Cela permet à vos applications de fonctionner correctement et de protéger vos données. SnapCenter simplifie les sauvegardes et vous aide à restaurer les données rapidement et correctement, réduisant ainsi l'interruption et protégeant vos workloads les plus importants. Protégez les volumes de données SAP HANA avec des snapshots cohérents au niveau des applications, à l'aide du plug-in SnapCenter pour SAP HANA ou des snapshots de données SAP HANA.
 
 * *Réplication interrégionale*
 +
@@ -118,6 +118,14 @@ Configurez au moins deux serveurs DNS sur les machines virtuelles de stockage qu
 +
 Définissez la stratégie de snapshot sur « Aucun » pour les volumes SAP HANA, MySQL et PostgreSQL afin de réduire les coûts de stockage et d'améliorer les performances des données de base de données actives.
 
+* *Déploiement dans une seule zone de disponibilité*
++
+Placez les volumes de données et de journaux SAP HANA sur un système de fichiers Single-AZ. Le déploiement de la zone de disponibilité est défini par le système de fichiers qui héberge le volume.
+
+* *Nombre de volumes*
++
+Réduisez le nombre de volumes sur le système de fichiers, ou cessez d'en ajouter, avant que le système de fichiers n'atteigne sa limite de volumes. Kubernetes ne peut plus créer de nouveaux volumes persistants une fois cette limite atteinte.
+
 
 
 
@@ -129,7 +137,11 @@ La sécurité met l'accent sur la protection des données, des systèmes et des 
 
 * *Protection contre les ransomwares (ARP/IA)*
 +
-Activez NetApp Autonomous Ransomware Protection with AI (ARP/AI) sur vos volumes pour les protéger contre les menaces de ransomware. Workload Factory recommande d’activer ARP/AI pour tous les volumes.
+Activez NetApp Autonomous Ransomware Protection with AI (ARP/AI) sur les volumes pour les protéger contre les menaces de type ransomware. Cette recommandation ne s'applique pas aux volumes de données et de journaux SAP HANA, qui font l'objet d'une recommandation spécifique.
+
+* *Protection contre les ransomwares pour SAP HANA*
++
+Désactivez ARP/AI sur les volumes de données et de journaux SAP HANA, et protégez-les à l'aide de snapshots inviolables SnapCenter. ARP/AI peut rester activé `/hana/shared`.
 
 * *Accès non autorisé au volume iSCSI*
 +
@@ -138,6 +150,10 @@ Les volumes hébergeant des données applicatives via iSCSI ne doivent pas autor
 * *Lacune concernant la détection multi-appareils ARP/AI*
 +
 ARP/AI offre une couverture de protection complète lorsqu'un volume ne comporte qu'un seul périphérique de bloc qui lui est attaché. Si un volume comporte plusieurs périphériques de bloc qui lui sont attachés, Workload Factory les déplace vers de nouveaux volumes afin que chaque volume n'ait qu'un seul périphérique de bloc.
+
+* *CHAP bidirectionnel pour les backends iSCSI de Kubernetes*
++
+Utilisez l'authentification CHAP bidirectionnelle pour les backends iSCSI de Trident afin de garantir l'authentification mutuelle de l'initiateur et de la cible iSCSI. Cela empêche les hôtes non autorisés d'établir des sessions iSCSI avec la machine virtuelle de stockage.
 
 * *Désactivez `showmount` sur la machine virtuelle de stockage de l’application*
 +
@@ -158,7 +174,7 @@ Activez la gestion automatique de la capacité pour vous assurer régulièrement
 
 * *Capacité maximale du volume*
 +
-Maintenez le taux d'utilisation du volume en dessous de 80 % afin d'éviter tout impact potentiel sur les opérations de lecture/écriture des applications. Vous pouvez augmenter la capacité manuellement ou avec l'autogrow du volume.
+Maintenez le taux d'utilisation des volumes en dessous de 80 % afin d'éviter tout impact potentiel sur les opérations de lecture/écriture des applications. Vous pouvez augmenter la capacité manuellement ou avec l'autogrow du volume. Pour les volumes qui prennent en charge des volumes persistants Kubernetes, étendez le PVC ou utilisez une stratégie Trident Autogrow au lieu de redimensionner le volume sur le stockage.
 
 * *FlexCache mode écriture*
 +
@@ -188,6 +204,18 @@ Configurez le provisionnement fin pour les volumes FSx for ONTAP hébergeant des
 +
 Configurez les systèmes de fichiers FSx for ONTAP avec les paramètres de connectivité et d’authentification d’API AWS Transform MGN (MGN) requis avant de les utiliser avec AWS MGN.
 
+* *VM de stockage Kubernetes dédiée*
++
+Utilisez une machine virtuelle de stockage dédiée pour les charges de travail Kubernetes. Séparer le stockage Kubernetes facilite sa gestion, simplifie la configuration des politiques et contribue à garantir des paramètres de stockage cohérents.
+
+* *Utilisez Trident pour les volumes persistants de Kubernetes*
++
+Provisionnez des volumes persistants Kubernetes avec NetApp Trident afin que Kubernetes gère l’intégralité du cycle de vie des volumes.
+
+* *VM de stockage dédiée pour SAP HANA*
++
+Utilisez une machine virtuelle de stockage dédiée à SAP HANA afin que les E/S HANA restent séparées des autres workloads.
+
 * *Faire correspondre l’OS de l’igroup à l’hôte*
 +
 Faites correspondre le type de système d'exploitation du groupe d'initiateurs (igroup) au système d'exploitation hôte pour maintenir l'alignement des E/S et éviter les problèmes de performances.
@@ -215,11 +243,11 @@ Supprimez toutes les sauvegardes manuelles des volumes supprimés, ainsi que les
 
 * *Expiration de l'instantané*
 +
-Supprimez les anciens instantanés ou ceux créés manuellement dont vous n'avez plus besoin. Leur suppression permet de réduire les coûts et l'encombrement, surtout s'ils ne sont pas nécessaires à votre SLA ou à vos besoins de restauration.
+Supprimez les anciens snapshots ou ceux créés manuellement dont vous n'avez plus besoin. Leur suppression peut réduire les coûts et l'encombrement, surtout s'ils ne sont pas nécessaires à votre SLA ou à vos besoins de récupération. Pour les snapshots de volumes Kubernetes, supprimez le VolumeSnapshot dans Kubernetes afin que Kubernetes et le stockage restent synchronisés.
 
 * *Périphériques de blocs inactifs*
 +
-Après sept jours sans utilisation d'un périphérique de blocs, archivez les données du périphérique de blocs vers le niveau de pool de capacité ou supprimez le périphérique de blocs inutilisé afin de réduire les coûts.
+Après sept jours sans utilisation d'un périphérique de blocs, archivez les données du périphérique de blocs vers le niveau de pool de capacité ou supprimez le périphérique de blocs inutilisé afin de réduire les coûts. Pour les périphériques de blocs qui prennent en charge des volumes persistants Kubernetes, archivez les données ou supprimez les volumes persistants dans Kubernetes.
 
 * *Capacité SSD surdimensionnée*
 +
@@ -227,7 +255,11 @@ Une capacité SSD excédentaire engendre des coûts inutiles. Réduisez le nivea
 
 * *Volumes NAS inactifs*
 +
-Après 31 jours d'inutilisation d'un volume NAS, archivez les données dans le niveau du pool de capacité ou supprimez le volume NAS inutilisé afin de réduire les coûts.
+Après 31 jours sans utilisation d'un volume NAS, archivez les données dans le niveau du pool de capacité ou supprimez le volume NAS inutilisé afin de réduire les coûts. Pour les volumes qui prennent en charge des volumes persistants Kubernetes, archivez les données ou supprimez les volumes persistants dans Kubernetes.
+
+* *Modèle de provisionnement Trident*
++
+Utilisez le provisionnement Trident NAS Economy pour les environnements Kubernetes à grande échelle afin d'améliorer l'efficacité du stockage et de réduire les frais généraux de gestion des volumes.
 
 * *Nettoyage des clones*
 +
@@ -254,7 +286,34 @@ Rééquilibrez vos volumes FlexVol pour améliorer l'efficacité. Après une mis
 +
 Activez la gestion coordonnée de l'espace des volumes pour réduire le risque qu'un volume manque d'espace. Sans cela, une augmentation inattendue des données ou des snapshots peut remplir un volume, entraînant des échecs d'écriture et un impact sur les applications.
 
+* *Politique de QoS pour les volumes persistants de Kubernetes*
++
+Utilisez des politiques QoS pour les volumes persistants Kubernetes afin qu'un workload ne consomme pas trop d'espace de stockage et que la performance de l'application reste constante.
 
+* *Taille maximale de transfert TCP NFS*
++
+Définissez la taille maximale de transfert TCP NFS sur `262144` les machines virtuelles de stockage qui servent SAP HANA.
+
+* *VM de stockage distinctes pour les volumes de données et de journaux*
++
+Utilisez des machines virtuelles de stockage distinctes pour servir les volumes de données et de journaux SAP HANA. Cela n'entraîne aucun coût supplémentaire.
+
+* *Style de volume*
++
+Utilisez des volumes FlexVol® pour les données, les journaux et les partages SAP HANA.
+
+* *Volumes dédiés*
++
+Créez des volumes distincts pour les données, les journaux et le partage SAP HANA. `/hana/data` et `/hana/log` nécessitent chacun leur propre volume. `/hana/shared` et `/usr/sap` peuvent partager un volume.
+
+* *Placement du sous-réseau*
++
+Déployez l'instance EC2 qui exécute SAP HANA dans le même sous-réseau que le système de fichiers qui contient le volume (le sous-réseau préféré du système de fichiers).
+
+
+
+.Et la suite
+link:improve-configurations.html["Implémenter des configurations de système de fichiers bien architecturées"]
 
 .Et la suite
 link:improve-configurations.html["Implémenter des configurations de système de fichiers bien architecturées"]
