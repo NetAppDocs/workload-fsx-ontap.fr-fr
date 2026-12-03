@@ -203,7 +203,7 @@ L'optimisation des coûts vous aide à obtenir la plus grande valeur pour votre 
 
 * *Hiérarchisation des données froides*
 +
-Activez la hiérarchisation des données inactives pour réduire l'utilisation du niveau de stockage SSD. Appliquez une stratégie de hiérarchisation à chaque volume dédié au stockage général des données. Pour les volumes de base de données autres que les volumes principaux SAP HANA, activez la hiérarchisation des données inactives, le cas échéant. FSx for ONTAP analyse en continu les données à la recherche de données inactives et les déplace vers le niveau de pool de capacité sans interruption.
+Activez la hiérarchisation des données inactives pour réduire l’utilisation du niveau de stockage SSD. Appliquez une stratégie de hiérarchisation à chaque volume dédié au stockage général des données. Pour les volumes de base de données autres que les volumes principaux SAP HANA, activez la hiérarchisation des données inactives lorsque cela est approprié. Utilisez la stratégie de hiérarchisation « None » pour les volumes de données, de journaux et partagés SAP HANA afin que les données de base de données actives restent sur un stockage haute performance. FSx for ONTAP analyse en continu les données à la recherche de données inactives et les déplace vers le niveau de pool de capacité sans interruption.
 
 * *Efficacités de stockage*
 +
